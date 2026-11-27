@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>韦智尹 · AI 应用落地 · 业务流程自动化与工具自研</title>
+<meta name="description" content="韦智尹的个人简历：AI 应用落地 · 业务流程自动化 · 规则引擎与 LLM 混合架构 · 自研 BOSS 直聘投递工作台与视频去重混剪工具 · 深圳在职" />
+<meta name="author" content="韦智尹" />
+<meta name="theme-color" content="#faf8f5" />
+<meta name="format-detection" content="telephone=no" />
+
+<!-- OpenGraph / 社交分享：微信、BOSS 直聘、飞书等聊天窗口发链接时的预览卡片 -->
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="https://dynamicseductive855-sys.github.io/" />
+<link rel="canonical" href="https://dynamicseductive855-sys.github.io/" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content="韦智尹 · 个人简历" />
+<meta property="og:title" content="韦智尹 · AI 应用落地 · 业务流程自动化与工具自研" />
+<meta property="og:description" content="深圳在职：把重复业务流程做成 AI 工具——独立开发 BOSS 直聘智能筛选与低频投递工作台、视频批量去重混剪工具（团队提效 30%）；内容业务交付 10 余部成片，代表作《山间有晴》播放破千万。" />
+<meta property="og:image" content="https://dynamicseductive855-sys.github.io/assets/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="韦智尹个人简历 —— AI 应用落地与业务流程自动化，附自研 BOSS 直聘智能筛选工作台实际运行界面" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="韦智尹 · AI 应用落地 · 流程自动化与工具自研" />
+<meta name="twitter:description" content="规则引擎 + LLM 混合架构 · 自研 BOSS 投递工作台 · 团队提效 30%" />
+<meta name="twitter:image" content="https://dynamicseductive855-sys.github.io/assets/og-cover.png" />
+<script>
+  /* 动效开关：默认开，?nofx 或系统减弱动效时全静态 */
+  if(!/(\?|&)nofx/.test(location.search) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('js');
+  }
+</script>
+<style>
+  :root{
+    --paper:#faf8f5;
+    --paper-2:#f2eee7;
+    --ink:#15171c;
+    --ink-2:#3d4048;
+    --ink-3:#6d7078;
+    --line:#e2dbd0;
+    --acc:#c2410c;
+    --acc-soft:#f6e7de;
+    --teal:#0f6b62;
+    --radius:18px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- 顶部进度 + 导航 ---------- */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--acc),#e08a4a);z-index:120}
+  nav{
+    position:fixed;top:14px;left:50%;transform:translateX(-50%);
+    display:flex;gap:2px;padding:5px;border-radius:999px;
+    background:rgba(250,248,245,.78);backdrop-filter:blur(14px) saturate(1.4);
+    border:1px solid rgba(226,219,208,.9);z-index:110;
+    box-shadow:0 8px 30px -18px rgba(21,23,28,.5);
+    opacity:0;transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.3,1);
+  }
+  nav.show{opacity:1}
+  nav a{
+    font-size:13px;padding:7px 14px;border-radius:999px;color:var(--ink-3);
+    transition:color .25s, background .25s;white-space:nowrap;
+  }
+  nav a:hover{color:var(--ink);background:rgba(21,23,28,.05)}
+  nav a.active{color:#fff;background:var(--ink)}
+  @media (max-width:640px){ nav a{font-size:12px;padding:6px 10px} nav{gap:0} }
+
+  /* ---------- 光标光晕 ---------- */
+  #glow{
+    position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+    background:radial-gradient(circle,rgba(194,65,12,.10),rgba(194,65,12,0) 62%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .6s;
+  }
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  @media (max-width:640px){ .wrap{padding:0 20px} }
+
+  /* ---------- Hero ---------- */
+  header.hero{min-height:100svh;display:flex;align-items:center;padding:118px 0 72px;position:relative;overflow:hidden}
+  header.hero::after{
+    content:"";position:absolute;right:-8%;top:-6%;width:46vw;height:46vw;max-width:620px;max-height:620px;
+    background:radial-gradient(circle at 30% 30%,rgba(194,65,12,.10),rgba(15,107,98,.07) 45%,transparent 68%);
+    filter:blur(10px);pointer-events:none;z-index:0;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.16em;
+    color:var(--ink-3);text-transform:uppercase;margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--acc)}
+  .dot-live{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(15,107,98,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(15,107,98,0)}100%{box-shadow:0 0 0 0 rgba(15,107,98,0)}}
+
+  .hero-grid{display:grid;grid-template-columns:1.36fr .64fr;gap:64px;align-items:start}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;gap:34px} }
+
+  h1.name{
+    font-size:clamp(76px,13vw,148px);line-height:.86;letter-spacing:-.05em;margin:0 0 0;padding-bottom:.1em;
+    font-weight:800;
+  }
+  .name-row{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+  .name-row .role{
+    font-size:13px;color:var(--ink-2);line-height:1.65;padding-bottom:12px;border-left:1px solid var(--line);
+    padding-left:16px;margin-bottom:10px;
+  }
+  .name-row .role b{display:block;font-size:14.5px;color:var(--ink);font-weight:600}
+  .name-en{font-size:11.5px;letter-spacing:.4em;color:var(--ink-3);margin:0 0 24px;text-transform:uppercase}
+  h1.name .ch{display:inline-block;opacity:0;transform:translateY(.34em);animation:rise .9s cubic-bezier(.19,1,.22,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .lede{font-size:clamp(17px,2.1vw,21px);line-height:1.72;color:var(--ink-2);max-width:30em;margin:0 0 12px}
+  .lede b{font-weight:650;color:var(--acc);letter-spacing:.01em}
+  .sub{font-size:14.5px;color:var(--ink-3);margin:0}
+
+  .hero-side{
+    border:1px solid var(--line);border-radius:16px;padding:6px 20px;background:rgba(255,255,255,.55);
+    backdrop-filter:blur(6px);margin-top:6px;
+  }
+  @media (max-width:860px){ .hero-side{margin-top:0} }
+  .side-title{font-size:11px;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;padding:14px 0 6px;border-bottom:1px solid var(--line)}
+  .kv{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;padding:11px 0;color:var(--ink-2);line-height:1.5}
+  .kv span:first-child{color:var(--ink-3);flex:0 0 auto;letter-spacing:.04em}
+  .kv span:last-child{text-align:right;font-weight:500}
+  .kv + .kv{border-top:1px dotted var(--line)}
+
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+
+  /* ---------- 数据条 ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:74px}
+  @media (max-width:760px){ .stats{grid-template-columns:repeat(2,1fr)} }
+  .stat{background:var(--paper);padding:26px 20px}
+  .stat .n{font-size:clamp(28px,3.6vw,42px);font-weight:750;letter-spacing:-.03em;line-height:1;display:flex;align-items:baseline;gap:2px}
+  .stat .n i{font-style:normal;font-size:.42em;font-weight:600;color:var(--acc);transform:translateY(-.2em)}
+  .stat .l{font-size:12.5px;color:var(--ink-3);margin-top:9px;line-height:1.5}
+
+  /* ---------- 段落通用 ---------- */
+  section{padding:104px 0;position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:52px;flex-wrap:wrap}
+  .sec-no{font-size:12px;letter-spacing:.2em;color:var(--acc);font-weight:600;padding-top:8px}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.24;letter-spacing:-.02em;margin:0;font-weight:750}
+  .sec-note{font-size:14px;color:var(--ink-3);margin-left:auto;max-width:32ch}
+  @media (max-width:760px){ .sec-note{margin-left:0;max-width:none} }
+
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.19,1,.22,1),transform .8s cubic-bezier(.19,1,.22,1)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- 时间轴 ---------- */
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--acc),var(--line) 42%,var(--line))}
+  .tl-item{position:relative;padding-bottom:52px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{
+    content:"";position:absolute;left:-30px;top:9px;width:9px;height:9px;border-radius:50%;
+    background:var(--paper);border:1.5px solid var(--acc);transition:background .3s,transform .3s;
+  }
+  .tl-item:hover::before{background:var(--acc);transform:scale(1.25)}
+  .tl-when{font-size:12.5px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:6px}
+  .tl-role{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 0 2px}
+  .tl-org{font-size:14px;color:var(--ink-3);margin:0 0 16px}
+  .tl-body p{margin:0 0 11px;color:var(--ink-2);font-size:15.5px}
+  .tl-body p:last-child{margin-bottom:0}
+  .hl{color:var(--ink);font-weight:600}
+  .metric{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+  .chip{
+    display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--paper-2);
+    color:var(--ink-2);border:1px solid var(--line);margin:0 6px 6px 0;
+  }
+
+  /* 能力迁移卡 */
+  .transfer{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  @media (max-width:760px){ .transfer{grid-template-columns:1fr} }
+  .tcard{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .4s cubic-bezier(.19,1,.22,1),box-shadow .4s}
+  .tcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px -30px rgba(21,23,28,.5)}
+  .tcard h4{margin:0 0 8px;font-size:15px;letter-spacing:-.01em}
+  .tcard p{margin:0;font-size:13.5px;color:var(--ink-3);line-height:1.68}
+
+  /* ---------- 作品 ---------- */
+  .work-card{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    background:linear-gradient(135deg,#fffdfa,#f6f1e9);
+  }
+  @media (max-width:820px){ .work-card{grid-template-columns:1fr} }
+  .work-txt{padding:44px}
+  @media (max-width:640px){ .work-txt{padding:28px} }
+  .work-txt h3{margin:0 0 6px;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.02em}
+  .work-txt .meta{font-size:13px;color:var(--ink-3);margin:0 0 20px}
+  .work-txt p{color:var(--ink-2);font-size:15px;margin:0 0 14px}
+  .work-visual{position:relative;background:#101216;display:flex;align-items:center;justify-content:center;padding:38px;overflow:hidden}
+  .play{width:112px;height:112px;border-radius:50%;border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;position:relative}
+  .play span{width:0;height:0;border-left:20px solid rgba(255,255,255,.92);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+  .play::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(255,255,255,.5);animation:ring 3s ease-out infinite}
+  @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+  .work-visual .cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.42);letter-spacing:.14em}
+
+  /* ---------- 工具案例 ---------- */
+  .tool{margin-bottom:88px}
+  .tool:last-child{margin-bottom:0}
+  .tool-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+  .tool-top h3{margin:0;font-size:clamp(21px,2.6vw,28px);letter-spacing:-.02em}
+  .tool-top .tag{font-size:12px;color:var(--acc);letter-spacing:.12em;font-weight:600;margin-bottom:6px}
+  .tool-desc{max-width:46ch;font-size:14.5px;color:var(--ink-3);margin:0;line-height:1.7}
+  .bullets{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;padding:0;list-style:none}
+  .bullets li{font-size:13px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px}
+  .bullets li b{color:var(--acc);font-weight:700}
+
+  /* 截图区 */
+  .shots{display:grid;gap:18px;align-items:start}
+  .shots.two{grid-template-columns:1.42fr 1fr}
+  .shots.four{grid-template-columns:1fr 1fr}
+  @media (max-width:760px){ .shots.two,.shots.four{grid-template-columns:1fr} }
+  .shot{
+    position:relative;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+    cursor:zoom-in;transition:transform .5s cubic-bezier(.19,1,.22,1),box-shadow .5s;
+    box-shadow:0 2px 10px -6px rgba(21,23,28,.2);
+    transform-style:preserve-3d;
+  }
+  .shot img{display:block;width:100%;height:auto;background:#f7f5f1}
+  .shot figcaption{
+    padding:10px 14px 11px;font-size:12.5px;color:var(--ink-3);line-height:1.5;
+    border-top:1px solid var(--line);background:#fff;
+  }
+  .shot figcaption b{color:var(--ink-2);font-weight:600}
+  .shot::after{
+    content:"点击放大";position:absolute;top:10px;right:10px;font-size:11px;letter-spacing:.06em;
+    padding:4px 9px;border-radius:999px;background:rgba(21,23,28,.72);color:#fff;
+    opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s;pointer-events:none;
+  }
+  .shot:hover::after{opacity:1;transform:none}
+  .shot:hover{box-shadow:0 26px 50px -34px rgba(21,23,28,.65)}
+
+  /* ---------- 能力矩阵 ---------- */
+  .matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  @media (max-width:860px){ .matrix{grid-template-columns:1fr 1fr} }
+  .mx{background:var(--paper);padding:28px 22px;transition:background .3s}
+  .mx:hover{background:#fff}
+  .mx h4{margin:0 0 12px;font-size:14px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+  .mx h4 em{font-style:normal;color:var(--acc);font-size:18px;line-height:1}
+  .mx ul{margin:0;padding:0;list-style:none}
+  .mx li{font-size:13.5px;color:var(--ink-3);padding:4px 0;line-height:1.6}
+  .mx li::before{content:"·";color:var(--acc);margin-right:7px;font-weight:700}
+
+  /* ---------- 联系 ---------- */
+  footer{padding:100px 0 60px;border-top:1px solid var(--line);margin-top:40px}
+  .cta h2{font-size:clamp(30px,4.6vw,54px);letter-spacing:-.03em;line-height:1.14;margin:0 0 20px}
+  .cta p{color:var(--ink-3);max-width:40ch;margin:0 0 30px;font-size:15px}
+  .contact{display:flex;flex-wrap:wrap;gap:12px}
+  .cta p.contact-line{max-width:none;margin:16px 0 0;font-size:13px;line-height:1.7}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-size:14px;
+    border:1px solid var(--ink);background:var(--ink);color:#fff;transition:transform .3s,background .3s,color .3s;
+    font-family:inherit;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);background:var(--acc);border-color:var(--acc)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .foot-note{margin-top:56px;display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--ink-3);flex-wrap:wrap}
+
+  /* ---------- Lightbox ---------- */
+  #lb{position:fixed;inset:0;z-index:200;background:rgba(10,11,14,.9);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+  #lb.open{display:flex;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  #lb img{max-width:100%;max-height:92vh;border-radius:10px;box-shadow:0 40px 90px -40px #000}
+  #lb .close{position:absolute;top:22px;right:26px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;background:transparent;font-size:18px;cursor:pointer}
+  #lb .close:hover{background:rgba(255,255,255,.12)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    h1.name .ch{opacity:1;transform:none}
+  }
+  @page{size:A4;margin:14mm}
+  @media print{
+    nav,#glow,#progress,#lb{display:none!important}
+    body{background:#fff}
+    section{padding:18px 0}
+    .timeline li,.tcard,.tool,.shot,.stat,figure,tr{break-inside:avoid;page-break-inside:avoid}
+    h2,h3,h4{break-after:avoid;page-break-after:avoid}
+    .btn,.nav-copy,#copyHint,#lb,#glow,#progress{display:none!important}
+    .reveal{opacity:1!important;transform:none!important}
+  }
+</style>
+<style>
+  /* ================= 面向 HR 30 秒可读性的补充样式 ================= */
+  /* 求职意向条 */
+  .intent{
+    display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;
+    margin:24px 0 0;padding:14px 18px;border-radius:14px;
+    background:linear-gradient(135deg,rgba(194,65,12,.055),rgba(15,107,98,.045));
+    border:1px solid var(--line);max-width:38em;
+  }
+  .intent-k{
+    font-size:11.5px;letter-spacing:.16em;color:var(--acc);font-weight:700;
+    flex:0 0 auto;text-transform:uppercase;
+  }
+  .intent-v{font-size:14.5px;color:var(--ink-2);font-weight:500;line-height:1.6}
+
+  /* 核心标签 */
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+  .tags li{
+    font-size:12.5px;line-height:1;color:var(--ink-2);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:8px 13px;
+  }
+  .tags li.is-key{color:var(--acc);border-color:rgba(194,65,12,.42);background:var(--acc-soft);font-weight:600}
+
+  /* 导航里的复制邮箱按钮（与导航链接同视觉，但是 button） */
+  .nav-copy{
+    font-family:inherit;font-size:13px;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;
+    transition:background .25s,border-color .25s,color .25s,transform .2s;white-space:nowrap;
+  }
+  .nav-copy:hover{background:var(--acc);border-color:var(--acc);transform:translateY(-1px)}
+  @media (max-width:640px){
+    nav{max-width:calc(100vw - 16px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav a{font-size:11.5px;padding:6px 9px}
+    .nav-copy{display:none}
+  }
+
+  /* 复制成功提示 */
+  #copyHint{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);
+    background:var(--ink);color:#fff;font-size:13.5px;line-height:1;
+    padding:13px 20px;border-radius:999px;z-index:210;
+    opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;
+    box-shadow:0 18px 44px -22px rgba(21,23,28,.8);
+  }
+  #copyHint.show{opacity:1;transform:translate(-50%,0)}
+  #copyHint.fail{user-select:text;-webkit-user-select:text;max-width:min(92vw,560px);white-space:normal;line-height:1.5;text-align:center;padding:12px 18px}
+  .shot{min-height:44px}
+  .btn,.nav-copy{min-height:44px}
+  @media print{ #copyHint{display:none!important} }
+
+  /* 工具区截图：固定比例，避免加载时抖动 */
+  .shot img{display:block;width:100%;height:auto;background:#f7f5f1}
+  .shots.one{grid-template-columns:1fr}
+  .shots.two.up{grid-template-columns:1fr 1fr}
+  @media (max-width:760px){ .shots.two.up{grid-template-columns:1fr} }
+
+  /* 工具卡片里的「已验证」小徽标 */
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .badge{
+    font-size:11.5px;line-height:1;letter-spacing:.04em;color:var(--teal);
+    border:1px solid rgba(15,107,98,.3);background:rgba(15,107,98,.06);
+    border-radius:999px;padding:7px 11px;
+  }
+
+  /* 窄屏：表格与代码块不撑破 */
+  @media (max-width:640px){
+    .tcard table{font-size:12.5px!important}
+    .tcard table th,.tcard table td{word-break:break-word}
+    h1.name{font-size:clamp(64px,17vw,96px)}
+    .work-txt,.tcard{padding:22px}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="glow"></div>
+
+<nav id="nav">
+  <a href="#tools">自研工具</a>
+  <a href="#stack">技术栈</a>
+  <a href="#exp">经历</a>
+  <a href="#work">作品</a>
+  <a href="#skills">能力</a>
+  <a href="#contact">联系</a>
+  <button class="nav-copy" type="button" data-copy-email>复制邮箱</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot-live"></span>深圳在职 · 随时可以聊聊</div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="name-row">
+          <h1 class="name"><span class="ch">韦</span><span class="ch">智</span><span class="ch">尹</span></h1>
+          <div class="role"><b>AI 应用落地</b>流程自动化 · 工具自研 · 多 Agent 协同</div>
+        </div>
+        <p class="name-en">AI Application Builder / Workflow &amp; Tooling</p>
+        <p class="lede">从<b>工地现场</b>到<b>短剧生产线</b>，我做的事一直没变：扎进业务一线，把重复、混乱、靠人硬扛的环节拆成<b>规则</b>和<b>工具</b>，再用 AI 把它跑通。需求拆解、规则设计、LLM 生成与评分、人工验收、自动化测试，我一个人能闭环到上线。</p>
+        <p class="sub">三个月交付 10 余部短剧成片（月均 4–5 部），代表作《山间有晴》播放量千万级；在一线发现剪辑去重全是重复劳动，于是自己写了工具，把团队重复劳动效率提升了约 30%。</p>
+
+        <div class="intent">
+          <span class="intent-k">求职意向</span>
+          <span class="intent-v">AI 应用落地 / AI 流程自动化 / AI 工具与产品开发 · 深圳</span>
+        </div>
+        <ul class="tags">
+          <li class="is-key">AI 应用落地</li>
+          <li>规则引擎 + LLM 混合架构</li>
+          <li>AI Agent 与工作流自动化</li>
+          <li>自研工具（桌面端 / Web）</li>
+          <li>多 Agent 协同交付</li>
+          <li>自动化测试与质量门禁</li>
+          <li>深圳 · 在职看机会</li>
+        </ul>
+
+        <div class="hero-cta">
+          <a class="btn" href="mailto:1091521931@qq.com?subject=%E6%9D%A5%E8%87%AA%E4%B8%AA%E4%BA%BA%E7%AE%80%E5%8E%86%E7%9A%84%E6%B2%9F%E9%80%9A">发邮件联系</a>
+          <button class="btn ghost" type="button" data-copy-email>一键复制邮箱</button>
+          <a class="btn ghost" href="#tools">看自研工具</a>
+          <a class="btn ghost" href="#exp">看工作经历</a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="side-title">基本盘</div>
+        <div class="kv"><span>当前</span><span>杭州剧变时代传媒有限公司（深圳分部）<br>内容生产 · 效率工具</span></div>
+        <div class="kv"><span>主线</span><span>AI 应用落地<br>业务流程自动化与工具自研</span></div>
+        <div class="kv"><span>自研</span><span>视频去重混剪工具<br>BOSS 直聘 AI 投递工作台<br>跨境电商 AI 合规工作台（原型）</span></div>
+        <div class="kv"><span>技术</span><span>Node.js / Next.js / SQLite / FTS5<br>Playwright · 规则引擎 + LLM</span></div>
+        <div class="kv"><span>方法</span><span>DeepSeek / GPT / Gemini 多模型<br>多 Agent 协同开发</span></div>
+      </aside>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="n"><span class="num" data-to="10">10</span><i>+</i></div><div class="l">三个月交付的短剧成片（月均 4–5 部）</div></div>
+      <div class="stat"><div class="n"><span class="num" data-to="1000">1000</span><i>万+</i></div><div class="l">《山间有晴》播放量千万级</div></div>
+      <div class="stat"><div class="n"><span class="num" data-to="30">30</span><i>%</i></div><div class="l">自研工具让团队重复劳动提效</div></div>
+      <div class="stat"><div class="n"><span class="num" data-to="50">50</span><i>万+</i></div><div class="l">单条去重素材最高播放量</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 自研工具 ============ -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">01 / 自研工具</span>
+      <h2>业务卡在哪，工具就造到哪</h2>
+      <p class="sec-note">三个自己造的工具：一个已经跑在生产流程里，两个是从 0 到 1 的完整工程验证（点击截图可看大图）：</p>
+    </div>
+
+    <!-- 工具一：视频剪辑去重混剪 -->
+    <div class="tool reveal">
+      <div class="tool-top">
+        <div>
+          <div class="tag">TOOL 01 · 视频剪辑去重混剪</div>
+          <h3>视频批量去重混剪神器</h3>
+        </div>
+        <p class="tool-desc">专为短剧批量分发打造的桌面端工具：整个文件夹拖进去就能自动拆条、按台词挑高光，三种模式一键出片，彻底解放双手的机械劳动。</p>
+      </div>
+
+      <ul class="bullets">
+        <li>素材一键自动拆条，单集 <b>26 段</b> 精准识别</li>
+        <li>内置混剪、顺剪、去原片大条等三种常用模式</li>
+        <li>智能按台词挑高光，支持手动框选</li>
+        <li>字幕、边框、贴纸、画中画、编码一条龙</li>
+        <li>上线后把团队重复劳动效率提升约 <b>30%</b>，单条去重素材最高播放 <b>50 万</b></li>
+      </ul>
+
+      <div class="shots two">
+        <figure class="shot" data-full="assets/mix-main.png">
+          <img src="assets/mix-main.png" srcset="assets/mix-main-1100.webp 1100w, assets/mix-main.png 1440w" sizes="(max-width:820px) 92vw, 48vw" alt="混剪工坊主界面：素材入库、剪辑模式、段落挑选与一键生成" width="1440" height="900" decoding="async" loading="lazy" />
+          <figcaption><b>主界面</b> · 26 段素材自动拆条，15分19秒成片一键搞定</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/mix-seq.png">
+          <img src="assets/mix-seq.png" srcset="assets/mix-seq-1100.webp 1100w, assets/mix-seq.png 1440w" sizes="(max-width:820px) 92vw, 48vw" alt="混剪工坊顺剪模式：按 1→N 顺序拼成完整一集" width="1440" height="900" decoding="async" loading="lazy" />
+          <figcaption><b>顺剪模式</b> · 按原顺序 1→N 一键拼集，适合整剧搬运与分发</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 工具二：跨境电商 AI 合规与 Listing 工作台（全链路原型） -->
+    <div class="tool reveal">
+      <div class="tool-top">
+        <div>
+          <div class="tag">TOOL 02 · 跨境电商 AI 合规与 Listing 工作台（全链路原型）</div>
+          <h3>跨境电商 AI 合规与 Listing 工作台</h3>
+        </div>
+        <p class="tool-desc">从 0 到 1 自己架构、自己实现的全链路原型：把 Amazon 美妆上架的竞品洞察、合规检查、Listing 五点文案、广告组到主管审核串成七个阶段，共 2 个角色、10 个页面、19 个 API。个人独立架构验证项目，未投入实际商用。</p>
+      </div>
+
+      <ul class="bullets">
+        <li>Next.js 全栈 + SQLite，本地点开就能用</li>
+        <li>每条结论都带 <b>来源出处</b>，可逐条追溯</li>
+        <li>内置合规规则检索，踩雷自动标红，防范虚假宣传</li>
+        <li>五点文案带来源追踪，字符数严格控制在 <b>139/200</b> 内</li>
+        <li>支持 Mock 和真实大模型切换，报错自动回退</li>
+        <li>审核采用 <b>快照冻结</b>，审的绝对是提交那一版，通过才能导出</li>
+      </ul>
+
+      <p style="font-size:13.5px;color:var(--ink-3);margin:0 0 10px;line-height:1.7">架构决策：用本地 SQLite 保证随时可演示、零外部依赖；不引入向量库，改用 FTS5 规则检索（命中可解释、误召回可控）；用快照冻结确保"审的和发的是同一份"。整体跑通：需求澄清 → 数据规则化 → 生成 → 合规校验 → 人工审核 → 交付的完整闭环。定位是个人独立架构验证项目，未投入实际商用。</p>
+
+      <div class="shots four">
+        <figure class="shot" data-full="assets/cb-home.png">
+          <img src="assets/cb-home.png" srcset="assets/cb-home-1200.webp 1200w, assets/cb-home.png 2268w" sizes="(max-width:760px) 92vw, (max-width:1100px) 46vw, 25vw" alt="跨境电商 AI 工作台首页：档案、竞品、洞察、Listing、广告、审核七个阶段" width="2268" height="1575" decoding="async" loading="lazy" />
+          <figcaption><b>工作台首页</b> · 七个阶段串成一条流畅链路</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/cb-product.png">
+          <img src="assets/cb-product.png" srcset="assets/cb-product-1200.webp 1200w, assets/cb-product.png 2268w" sizes="(max-width:760px) 92vw, (max-width:1100px) 46vw, 25vw" alt="商品工作区：档案摘要与阶段进度" width="2268" height="1575" decoding="async" loading="lazy" />
+          <figcaption><b>商品工作区</b> · 档案摘要与进度一目了然</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/cb-insights.png">
+          <img src="assets/cb-insights.png" srcset="assets/cb-insights-1200.webp 1200w, assets/cb-insights.png 2268w" sizes="(max-width:760px) 92vw, (max-width:1100px) 46vw, 25vw" alt="竞品对比与洞察取舍：每条洞察标注置信度与来源" width="2268" height="1575" decoding="async" loading="lazy" />
+          <figcaption><b>洞察与取舍</b> · 三家竞品对比，置信度与 4 条来源可查</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/cb-listing.png">
+          <img src="assets/cb-listing.png" srcset="assets/cb-listing-1200.webp 1200w, assets/cb-listing.png 2268w" sizes="(max-width:760px) 92vw, (max-width:1100px) 46vw, 25vw" alt="Listing 工作台：标题与五点描述带来源，字符数受限" width="2268" height="1575" decoding="async" loading="lazy" />
+          <figcaption><b>Listing 工作台</b> · 五点带来源，字符数实时受控</figcaption>
+        </figure>
+      </div>
+    </div>
+    <!-- 工具三：BOSS 直聘 AI 智能筛选与低频投递工作台 -->
+    <div class="tool reveal">
+      <div class="tool-top">
+        <div>
+          <div class="tag">TOOL 03 · 求职流程自动化（个人自研）</div>
+          <h3>BOSS 直聘 AI 智能筛选与低频投递工作台</h3>
+        </div>
+        <p class="tool-desc">本地 Node 服务 + Playwright 驱动本机 Edge：先按关键词、薪资、公司、加班与 HR 活跃度做规则初筛，再让 DeepSeek 读完整 JD 与我的简历亮点打分，命中才生成一条带上作品链接的定制招呼语。默认试跑模式、低频节奏、可随时暂停——把"海投"变成"挑着投"。</p>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge">184 项自动化单测全通过</span>
+        <span class="badge">12 项真机冒烟验证</span>
+        <span class="badge">前端 DOM 接线审计无缺口</span>
+      </div>
+
+      <ul class="bullets">
+        <li>规则初筛：关键词轮询 · 城市码 · <b>薪资交集</b>（含 14 薪 / 日薪 / 时薪 / 年薪折算 / 区间倒挂自动规范化）</li>
+        <li>公司黑名单 · 关键词黑名单 · HR 活跃度过滤，长期不活跃的直接跳过</li>
+        <li>DeepSeek 精筛：完整 JD + 简历亮点打分，低于阈值 <b>直接跳过</b></li>
+        <li>招呼语<b>强制带作品链接</b>，发前再校验一次，不合规立即拦截并暂停</li>
+        <li>防重三件套：单岗位去重 + 已沟通岗位自动跳过 + 本轮不重发</li>
+        <li>安全节奏：默认试跑（不发送）· 每日上限 · 随机间隔 · 同公司冷却期 · 遇验证码挂起等人工</li>
+      </ul>
+
+      <div class="shots one">
+        <figure class="shot" data-full="assets/boss-workbench.png">
+          <img src="assets/boss-workbench.png" srcset="assets/boss-workbench-1100.webp 1100w, assets/boss-workbench.png 1440w" sizes="(max-width:760px) 92vw, 1100px" alt="BOSS 直聘智能工作台 · 筛选规则与 AI 配置：关键词轮询、目标城市、薪资区间、黑名单、DeepSeek 精筛与低频防重策略" width="1440" height="760" decoding="async" loading="lazy" />
+          <figcaption><b>规则与 AI 配置</b> · 关键词、城市、薪资区间、黑名单与 DeepSeek 精筛参数全在一屏；顶部为试跑模式开关（默认不发送）</figcaption>
+        </figure>
+      </div>
+
+      <p style="font-size:13.5px;color:var(--ink-3);margin:18px 0 0;line-height:1.7">整套系统是自己拆需求、自己写测试落地的：从状态机、去重策略、频控节奏到浏览器自动化（规则初筛、DeepSeek 兜底、存储、HTTP 接口、任务状态机、浏览器驱动、前端交互共 184 个用例），再用真机冒烟验证服务、接口与静态资源，最后拿它跑自己的求职。定位是"个人效率工具"，不对外提供投递服务。</p>
+    </div>
+  </div>
+</section>
+<!-- ============ 技术栈 ============ -->
+<section id="stack" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">02 / 技术栈</span>
+      <h2>AI 工程与技术工具栈</h2>
+      <p class="sec-note">不是一堆名词，是这些工具在我自己的项目里真的跑通过。</p>
+    </div>
+
+    <div class="transfer reveal">
+      <div class="tcard">
+        <h4>多模型协同</h4>
+        <p>DeepSeek / GPT / Gemini 按任务分工：长文精读、结构化输出、代码审查各用其长，关键结论交叉验证。</p>
+      </div>
+      <div class="tcard">
+        <h4>多 Agent 协同交付</h4>
+        <p>规划 → 白盒代码审查 → 真机实证 → 黑盒验收，四段式 Agent 流水线；产物必须带可复现的执行证据。</p>
+      </div>
+      <div class="tcard">
+        <h4>规则引擎 + LLM 混合架构</h4>
+        <p>硬规则先筛（关键词、薪资交集、黑名单、冷却期），LLM 再做语义精排；把幻觉挡在规则层之外。</p>
+      </div>
+      <div class="tcard">
+        <h4>Prompt Engineering &amp; 结构化输出</h4>
+        <p>强制 JSON 输出 + 分数字段裁剪 + 三段降级解析；接口不支持 json mode 时自动去参重试。</p>
+      </div>
+      <div class="tcard">
+        <h4>工程栈</h4>
+        <p>Node.js / Next.js / SQLite / FTS5 / Playwright / 原生 JS（零框架前端）；本地优先、零外部依赖、可离线演示。</p>
+      </div>
+      <div class="tcard">
+        <h4>自动化测试与质量门禁</h4>
+        <p>node:test 覆盖规则、AI、存储、HTTP、状态机、浏览器驱动、前端 DOM；冒烟 + 接口 + DOM 接线三层门禁。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 经历 ============ -->
+<section id="exp">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">03 / 经历</span>
+      <h2>看似跨度挺大，<br>其实干的都是一件事</h2>
+      <p class="sec-note">前四年在高速公路工程现场做全链路统筹，近一年转到内容业务一线，把重复劳动做成工具。</p>
+    </div>
+
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <div class="tl-when">2026.05 — 至今</div>
+        <h3 class="tl-role">内容生产与效率工具（成片交付 / 工具自研）</h3>
+        <p class="tl-org">杭州剧变时代传媒有限公司（深圳分部）</p>
+        <div class="tl-body">
+          <p><span class="hl">一人闭环整条生产线</span>：在团队既有 AI 生成流程上，从剧本拆解、分镜、生图、生视频到配音合成一人包揽，3 个月稳定交付 <span class="metric">10 余部</span> 短剧成片（月均 4–5 部），保证每周上新节奏。</p>
+          <p><span class="hl">用业务结果验证路线</span>：代表作《山间有晴》在微信小程序「绿泡泡短剧」播放量突破 <span class="metric">千万级</span>，验证了"AI 画面 + 短剧节奏"这套生产方式的规模化复用力。</p>
+          <p><span class="hl">打通前后段</span>：因业务调整转入短剧剪辑，两个多月内把前端生成与后端成片接成一条完整流水线，减少交接损耗与返工。</p>
+          <p><span class="hl">在一线发现瓶颈，就把瓶颈做成工具</span>：剪辑去重是团队最重的重复劳动，于是独立设计并开发了视频批量去重混剪工具，把团队重复劳动压减约 <span class="metric">30%</span>，单条去重素材最高播放 <span class="metric">50 万</span>。</p>
+          <div style="margin-top:16px">
+            <span class="chip">剧本拆解</span><span class="chip">分镜脚本</span><span class="chip">文生图</span><span class="chip">图生视频</span><span class="chip">配音合成</span><span class="chip">剪辑成片</span><span class="chip">工具自研</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-when">2021.06 — 2024.11</div>
+        <h3 class="tl-role">工区长 · 现场统筹与项目全流程</h3>
+        <p class="tl-org">广西北投养护科技集团有限公司</p>
+        <div class="tl-body">
+          <p><span class="hl">全链路项目管理</span>：负责 3 条高速公路日常维保与专项工程全链路管理，方案编制、跨部门资源协调到业主对接一手抓，推进 <span class="metric">7 项</span> 专项工程落地。</p>
+          <p><span class="hl">质量与验收</span>：严控现场安全、质量验收与计量结算，累计完成 <span class="metric">200+ 次</span> 验收核查，任期内实现<span class="metric">零安全事故、零数据差错</span>。</p>
+          <p><span class="hl">数据治理</span>：用 Excel 处理工程数据、运维台账与业务报表，累计梳理有效数据 <span class="metric">10 万+ 条</span>，输出标准报表 <span class="metric">500+ 份</span>。</p>
+          <p><span class="hl">多方协同</span>：把施工、监理、业主三方拉进同一套同步机制，整体沟通效率提升约 <span class="metric">30%</span>。</p>
+          <div style="margin-top:16px">
+            <span class="chip">项目统筹</span><span class="chip">质量验收</span><span class="chip">计量结算</span><span class="chip">Excel 数据处理</span><span class="chip">跨方协同</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="transfer reveal" style="grid-template-columns:1fr">
+      <div class="tcard" style="grid-column:1">
+        <h4>从工程管理到 AI 落地，底层逻辑完全相通</h4>
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px">
+          <tr style="border-bottom:1px solid var(--line)"><th style="text-align:left;padding:8px 0;color:var(--ink-3);font-weight:600;width:46%">工程管理经验</th><th style="text-align:left;padding:8px 0;color:var(--ink-3);font-weight:600">直接迁移到 AI 落地</th></tr>
+          <tr style="border-bottom:1px solid var(--line)"><td style="padding:9px 0;color:var(--ink-2);line-height:1.6">3 条高速、7 项专项全链路统筹</td><td style="padding:9px 0;color:var(--ink-2);line-height:1.6">复杂需求拆解、里程碑把控、资源协调、风险控制</td></tr>
+          <tr style="border-bottom:1px solid var(--line)"><td style="padding:9px 0;color:var(--ink-2);line-height:1.6">200+ 次验收、零事故零差错</td><td style="padding:9px 0;color:var(--ink-2);line-height:1.6">验收标准、质量门禁、回归测试、异常路径防范</td></tr>
+          <tr style="border-bottom:1px solid var(--line)"><td style="padding:9px 0;color:var(--ink-2);line-height:1.6">10 万+ 条数据、500+ 份报表</td><td style="padding:9px 0;color:var(--ink-2);line-height:1.6">数据治理、指标定义、评测集搭建、结果复核</td></tr>
+          <tr><td style="padding:9px 0;color:var(--ink-2);line-height:1.6">施工/监理/业主三方协同 +30%</td><td style="padding:9px 0;color:var(--ink-2);line-height:1.6">业务/技术/审核三方对齐、需求变更管理</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 教育 ============ -->
+<section id="edu" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">04 / 教育</span>
+      <h2>教育背景</h2>
+      <p class="sec-note">工程管理的训练：标准、验收、计量、多方协同——后来被整套搬到软件交付里。</p>
+    </div>
+
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <div class="tl-when">2022.01 — 2024.06</div>
+        <h3 class="tl-role">广西科技大学</h3>
+        <p class="tl-org">土木工程 · 本科</p>
+      </article>
+      <article class="tl-item reveal">
+        <div class="tl-when">2018.09 — 2021.06</div>
+        <h3 class="tl-role">浙江交通职业技术学院</h3>
+        <p class="tl-org">道路桥梁工程技术 · 大专</p>
+      </article>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:52px">
+      <span class="sec-no">荣誉</span>
+      <h2 style="font-size:clamp(22px,2.6vw,28px)">拿过的奖</h2>
+    </div>
+    <div class="bullets">
+      <li>优秀学生干部</li>
+      <li>院二等奖学金</li>
+      <li>模型制作匠士证书</li>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 作品 ============ -->
+<section id="work" style="background:linear-gradient(180deg,var(--paper),#f6f2ec 40%,var(--paper))">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">05 / 作品</span>
+      <h2>《山间有晴》：千万级播放的成片</h2>
+      <p class="sec-note">一个人从剧本到成片的完整交付。</p>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-txt">
+        <h3>《山间有晴》</h3>
+        <p class="meta">AI 生成短剧 · 微信小程序「绿泡泡短剧」 · 2026</p>
+        <p>在团队既有 AI 生成流程上，一人包揽剧本、分镜、生图到成片全流程；画面由 AI 生成，节奏按短剧用户的留存习惯逐段设计。</p>
+        <p>上线后播放量突破 <span class="metric">千万级</span>，成为团队验证"AI 生成短剧"路线是否可行的标杆案例。</p>
+        <div style="margin-top:22px">
+          <span class="chip">千万播放</span><span class="chip">独立成片</span><span class="chip">AI 全流程</span>
+        </div>
+      </div>
+      <div class="work-visual">
+        <div class="play"><span></span></div>
+        <div class="cap">绿泡泡短剧 · 播放量 1000万+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">06 / 能力</span>
+      <h2>核心硬实力：内容 + 编程 + 统筹 + 自学</h2>
+    </div>
+
+    <div class="bullets" style="margin-bottom:34px">
+      <li>Office（Word / Excel / PPT）</li><li>CAD 绘图</li><li>数据处理</li>
+    </div>
+
+    <div class="matrix reveal">
+      <div class="mx">
+        <h4><em>01</em>内容生产</h4>
+        <ul>
+          <li>剧本拆解与叙事重构</li>
+          <li>分镜脚本分配</li>
+          <li>文生图 / 图生视频</li>
+          <li>配音、字幕与成片节奏</li>
+        </ul>
+      </div>
+      <div class="mx">
+        <h4><em>02</em>工具自研</h4>
+        <ul>
+          <li>需求拆解到落地交付</li>
+          <li>大模型辅助结对编程</li>
+          <li>本地部署与打包分发</li>
+          <li>批量任务处理流水线</li>
+        </ul>
+      </div>
+      <div class="mx">
+        <h4><em>03</em>组织协同</h4>
+        <ul>
+          <li>多方项目进度对齐</li>
+          <li>验收标准与复盘把关</li>
+          <li>跨工种 / 跨角色沟通</li>
+          <li>突发状况临场处置</li>
+        </ul>
+      </div>
+      <div class="mx">
+        <h4><em>04</em>自学方法</h4>
+        <ul>
+          <li>把大难题拆成小模块</li>
+          <li>用 AI 做代码评审</li>
+          <li>先跑通最小闭环再优化</li>
+          <li>把经验总结成模板</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 联系 ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>想找个能把流程跑通、<br>能自己造工具的靠谱伙伴？</h2>
+      <p>不管是 AI 工具落地、业务流程自动化、内部提效还是跨部门协同，随时可以找我聊聊！</p>
+      <div class="contact">
+        <a class="btn" href="mailto:1091521931@qq.com">发邮件联系</a>
+        <button class="btn ghost" type="button" data-copy-email>一键复制邮箱</button>
+        <button class="btn ghost" type="button" onclick="window.print()">打印 / 存为 PDF</button>
+      </div>
+      <p class="contact-line">邮箱：1091521931@qq.com　·　深圳在职，随时可以聊聊</p>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 · 韦智尹</span>
+      <span>本站截图均来自本人独立开发的软件实际运行界面</span>
+    </div>
+  </div>
+</footer>
+
+<div id="copyHint" role="status" aria-live="polite">邮箱已复制：1091521931@qq.com</div>
+
+<div id="lb"><button class="close" aria-label="关闭">✕</button><img alt="放大查看" /></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nofx = /(\?|&)nofx/.test(location.search);
+  if(!nofx && !reduce) document.documentElement.classList.add('js');
+
+  /* 进度条 */
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    document.getElementById('nav').classList.toggle('show', window.scrollY > window.innerHeight * 0.5);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* 滚动淡入 */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el,i){ el.style.transitionDelay = (i%4)*60 + 'ms'; io.observe(el); });
+
+  /* 数字滚动（初始即为最终值，动画时再从 0 起） */
+  var nums = document.querySelectorAll('.num');
+  var nio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, to = parseFloat(el.dataset.to), t0 = null, dur = 1100;
+      nio.unobserve(el);
+      if(reduce) return;
+      el.textContent = '0';
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min((ts - t0)/dur, 1), ease = 1 - Math.pow(1-p, 3);
+        el.textContent = Math.round(to * ease);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.6});
+  nums.forEach(function(n){ nio.observe(n); });
+
+  /* 导航高亮 */
+  var links = [].slice.call(document.querySelectorAll('nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY + window.innerHeight*0.3, idx = -1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }, {passive:true});
+
+  /* 光标光晕 */
+  var glow = document.getElementById('glow');
+  if(!reduce && window.matchMedia('(hover:hover)').matches){
+    window.addEventListener('pointermove', function(e){
+      glow.style.opacity = 1;
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    window.addEventListener('pointerleave', function(){ glow.style.opacity = 0; });
+  }
+
+  /* 截图轻微 3D 倾斜 */
+  document.querySelectorAll('.shot').forEach(function(el){
+    if(reduce) return;
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect();
+      var dx = (e.clientX - r.left)/r.width - .5, dy = (e.clientY - r.top)/r.height - .5;
+      el.style.transform = 'perspective(900px) rotateX(' + (-dy*2.4) + 'deg) rotateY(' + (dx*3) + 'deg) translateY(-3px)';
+    });
+    el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+  });
+
+  /* Lightbox */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbClose = lb.querySelector('.close');
+  var lastShot = null;
+  document.querySelectorAll('.shot').forEach(function(f){
+    f.setAttribute('tabindex', '0');
+    f.setAttribute('role', 'button');
+    var img = f.querySelector('img');
+    f.setAttribute('aria-label', '放大查看：' + ((img && img.getAttribute('alt')) || '截图'));
+    function open(){
+      lastShot = f;
+      var src = f.dataset.full || (img && img.src) || '';
+      lbImg.src = src;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    }
+    f.addEventListener('click', open);
+    f.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); open(); }
+    });
+  });
+  function closeLB(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+    if(lastShot){ lastShot.focus(); lastShot = null; }
+  }
+  lb.addEventListener('click', function(e){ if(e.target !== lbImg) closeLB(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLB(); });
+
+  /* 一键复制邮箱：优先 Clipboard API，降级 execCommand（微信内置浏览器 / 非 https 场景） */
+  var EMAIL = '1091521931@qq.com';
+  var hint = document.getElementById('copyHint'), hintTimer = null;
+  function showHint(text, isFail){
+    hint.textContent = text;
+    hint.classList.toggle('fail', !!isFail);
+    hint.classList.add('show');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ hint.classList.remove('show'); }, isFail ? 6000 : 2200);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyEmail(btn){
+    var done = function(ok){
+      if(ok){
+        showHint('邮箱已复制：' + EMAIL);
+        if(btn){
+          var old = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          setTimeout(function(){ btn.textContent = old; }, 1800);
+        }
+      } else {
+        showHint('自动复制被浏览器拦截，请手动选中复制：' + EMAIL, true);
+      }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(EMAIL).then(function(){ done(true); }, function(){ done(legacyCopy(EMAIL)); });
+    } else {
+      done(legacyCopy(EMAIL));
+    }
+  }
+  document.querySelectorAll('[data-copy-email]').forEach(function(btn){
+    btn.addEventListener('click', function(){ copyEmail(btn); });
+  });
+})();
+</script>
+</body>
+</html>
