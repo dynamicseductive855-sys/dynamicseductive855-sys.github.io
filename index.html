@@ -352,6 +352,11 @@
     border:1px solid rgba(15,107,98,.3);background:rgba(15,107,98,.06);
     border-radius:999px;padding:7px 11px;
   }
+  a.badge.is-link{
+    color:var(--acc);border-color:rgba(194,65,12,.38);background:var(--acc-soft);
+    font-weight:600;text-decoration:none;transition:background .2s,color .2s,transform .2s;
+  }
+  a.badge.is-link:hover{background:var(--acc);color:#fff;transform:translateY(-1px)}
 
   /* 窄屏：表格与代码块不撑破 */
   @media (max-width:640px){
@@ -417,8 +422,8 @@
         <div class="side-title">基本盘</div>
         <div class="kv"><span>当前</span><span>杭州剧变时代传媒有限公司（深圳分部）<br>内容生产 · 效率工具</span></div>
         <div class="kv"><span>主线</span><span>AI 应用落地<br>业务流程自动化与工具自研</span></div>
-        <div class="kv"><span>自研</span><span>视频去重混剪工具<br>BOSS 直聘 AI 投递工作台<br>跨境电商 AI 合规工作台（原型）</span></div>
-        <div class="kv"><span>技术</span><span>Node.js / Next.js / SQLite / FTS5<br>Playwright · 规则引擎 + LLM</span></div>
+        <div class="kv"><span>自研</span><span>视频去重混剪工具<br>微信聊天与文件 AI 导出台（开源）<br>BOSS 直聘 AI 投递工作台<br>跨境电商 AI 合规工作台（原型）</span></div>
+        <div class="kv"><span>技术</span><span>Python / FastAPI / PyWebView<br>Node.js / Next.js / SQLite / FTS5<br>Playwright · 规则引擎 + LLM</span></div>
         <div class="kv"><span>方法</span><span>DeepSeek / GPT / Gemini 多模型<br>多 Agent 协同开发</span></div>
       </aside>
     </div>
@@ -438,7 +443,7 @@
     <div class="sec-head reveal">
       <span class="sec-no">01 / 自研工具</span>
       <h2>业务卡在哪，工具就造到哪</h2>
-      <p class="sec-note">三个自己造的工具：一个已经跑在生产流程里，两个是从 0 到 1 的完整工程验证（点击截图可看大图）：</p>
+      <p class="sec-note">四个自己造的工具：涵盖短剧生产提效、微信数据与 AI 客服工作流、求职自动化与跨境合规架构验证（点击截图可看大图）：</p>
     </div>
 
     <!-- 工具一：视频剪辑去重混剪 -->
@@ -545,6 +550,45 @@
 
       <p style="font-size:13.5px;color:var(--ink-3);margin:18px 0 0;line-height:1.7">整套系统是自己拆需求、自己写测试落地的：从状态机、去重策略、频控节奏到浏览器自动化（规则初筛、DeepSeek 兜底、存储、HTTP 接口、任务状态机、浏览器驱动、前端交互共 184 个用例），再用真机冒烟验证服务、接口与静态资源，最后拿它跑自己的求职。定位是"个人效率工具"，不对外提供投递服务。</p>
     </div>
+
+    <!-- 工具四：微信聊天与文件 AI 导出台（本地只读 · 开源） -->
+    <div class="tool reveal">
+      <div class="tool-top">
+        <div>
+          <div class="tag">TOOL 04 · 微信数据治理与 AI 客服训练（开源桌面应用）</div>
+          <h3>WeChat AI Exporter · 微信聊天与文件专属导出台</h3>
+        </div>
+        <p class="tool-desc">面向本地 AI 客服与个人知识归档打造的 Windows 桌面应用（Python + FastAPI + PyWebView）：以严格只读方式解密并解析本机微信 4.2 数据库，一键提取客户问答话术对、语气风格指南，归档文档/视频/语音（自动转 WAV），并可直推本地 AI 客服，数据全程不出机。</p>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge">206 项 pytest 自动化测试全通过</span>
+        <span class="badge">真实微信 4.2.1.11 全链路实证</span>
+        <span class="badge">多 Agent 10 轮白盒/黑盒安全审计</span>
+        <a class="badge is-link" href="https://github.com/dynamicseductive855-sys/wechat-chat-exporter" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 ↗</a>
+      </div>
+
+      <ul class="bullets">
+        <li><b>零破坏只读边界</b>：全部 SQLite 以 <code>mode=ro</code> + <code>PRAGMA query_only=ON</code> 打开，<code>samefile</code> 别名拦截禁止写回源库，解密与导出全程临时文件原子落盘</li>
+        <li><b>深度适配微信 4.2.1.11</b>：兼容分目录分片库、64 位复合 <code>local_type</code>（文件/引用/链接/转发）、<code>hardlink.db</code> 附件索引与 SILK 语音自动转码 <code>.wav</code></li>
+        <li><b>AI 客服训练数据流水线</b>：自动切分收发角色并提取多轮「客户问 → 我回复」话术对（JSONL）、生成语气风格指南（MD），支持一键直推本地 <code>wechat-ai-cs</code></li>
+        <li><b>密码学级隐私脱敏</b>：本机安装级 256-bit 盐 + HMAC-SHA256 64-bit 稳定脱敏，同时覆盖正文、昵称、引用块与附件文件名；支持增量游标断点续传</li>
+        <li><b>桌面端 + CLI 双形态</b>：零框架前端 + SSE 实时进度条 + 批处理命令行；服务仅绑 <code>127.0.0.1</code> 一次性 Token 鉴权，零外部依赖可离线运行</li>
+      </ul>
+
+      <div class="shots two up">
+        <figure class="shot" data-full="assets/wx-exporter-sessions.png">
+          <img src="assets/wx-exporter-sessions.png" srcset="assets/wx-exporter-sessions-1100.webp 1100w, assets/wx-exporter-sessions.png 1440w" sizes="(max-width:820px) 92vw, 48vw" alt="微信聊天与文件 AI 导出台 · 会话筛选与预览界面：左侧筛选勾选客户与群聊，右侧实时预览聊天记录、AI 话术对与附件" width="1440" height="900" decoding="async" loading="lazy" />
+          <figcaption><b>会话筛选与预览</b> · 私聊/群聊多维筛选，消息、AI 话术对与附件三栏实时预览</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/wx-exporter-export.png">
+          <img src="assets/wx-exporter-export.png" srcset="assets/wx-exporter-export-1100.webp 1100w, assets/wx-exporter-export.png 1440w" sizes="(max-width:820px) 92vw, 48vw" alt="微信聊天与文件 AI 导出台 · 导出与归档界面：支持 AI 客服 JSON、话术对 JSONL、语气风格指南 MD、附件归档模板、PII 脱敏与 SSE 实时进度" width="1440" height="900" decoding="async" loading="lazy" />
+          <figcaption><b>多格式导出与归档</b> · 增量游标、HMAC 隐私脱敏、附件去重与 SSE 实时进度全闭环</figcaption>
+        </figure>
+      </div>
+
+      <p style="font-size:13.5px;color:var(--ink-3);margin:18px 0 0;line-height:1.7">工程实践：采用多 Agent 协同流水线完成架构锁契约、分里程碑实现与 10 轮白盒/黑盒边界审查（覆盖路径穿越、SQLite 只读断言、公式注入转义、PII 脱敏无泄漏、沙箱 E2E 回环共 206 个用例），并在真实微信 4.2.1.11 环境下完成近 3 万条消息与数百条语音/文档的端到端实测验证。</p>
+    </div>
   </div>
 </section>
 <!-- ============ 技术栈 ============ -->
@@ -575,11 +619,11 @@
       </div>
       <div class="tcard">
         <h4>工程栈</h4>
-        <p>Node.js / Next.js / SQLite / FTS5 / Playwright / 原生 JS（零框架前端）；本地优先、零外部依赖、可离线演示。</p>
+        <p>Python / FastAPI / PyWebView / Node.js / Next.js / SQLite / FTS5 / Playwright / 原生 JS；本地优先、零外部依赖、可离线交付。</p>
       </div>
       <div class="tcard">
         <h4>自动化测试与质量门禁</h4>
-        <p>node:test 覆盖规则、AI、存储、HTTP、状态机、浏览器驱动、前端 DOM；冒烟 + 接口 + DOM 接线三层门禁。</p>
+        <p>pytest（206 项单测 + 沙箱边界 E2E）与 node:test（184 项单测）覆盖核心算法、接口、状态机与 DOM 接线，冒烟 + 安全边界多层门禁。</p>
       </div>
     </div>
   </div>
